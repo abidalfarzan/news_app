@@ -75,6 +75,16 @@ class _CategoryChipsState extends State<CategoryChips> {
   String? selectedCategory;
 
   @override
+  void initState() {
+    super.initState();
+    // ✅ auto pilih default category di awal
+    if (widget.controller.categories.isNotEmpty) {
+      selectedCategory = "general"; // atau pakai widget.controller.categories[0].name;
+      widget.controller.fetchNewsByCategory(selectedCategory!);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Container(
       height: 60,
@@ -89,6 +99,10 @@ class _CategoryChipsState extends State<CategoryChips> {
           return Padding(
             padding: EdgeInsets.only(right: 8),
             child: FilterChip(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(30), // makin besar makin bulat
+                side: BorderSide(color: Colors.grey.shade400), // kasih border
+              ),
               selected: isSelected,
               label: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -112,7 +126,7 @@ class _CategoryChipsState extends State<CategoryChips> {
               onSelected: (selected) {
                 if (selected) {
                   setState(() {
-                    selectedCategory = category.name; // ✅ update state
+                    selectedCategory = category.name;
                   });
                   widget.controller.fetchNewsByCategory(category.name);
                 }

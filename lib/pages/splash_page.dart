@@ -41,14 +41,19 @@ class _SplashPageState extends State<SplashPage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.blue[600],
+      backgroundColor: Colors.green[700],
       body: Center(
         child: FadeTransition(
           opacity: _fadeAnimation,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Icon(Icons.newspaper, size: 100, color: Colors.white),
+              Icon(
+                Icons.newspaper,
+                size: 100,
+                color: Colors.white,
+              ),
               SizedBox(height: 20),
               Text(
                 'News App',
@@ -60,7 +65,7 @@ class _SplashPageState extends State<SplashPage>
               ),
               SizedBox(height: 10),
               Text(
-                'Berita Terkini untuk Anda',
+                'Stay up-to-date with the latest news.',
                 style: TextStyle(fontSize: 16, color: Colors.white70),
               ),
             ],

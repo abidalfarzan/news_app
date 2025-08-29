@@ -15,7 +15,7 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Berita Terkini'),
+        title: Text('Hot and Fresh News'),
         actions: [
           IconButton(
             icon: Icon(Icons.search),

@@ -10,7 +10,7 @@ class FavoritesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Berita Favorit'),
+        title: Text('Favorite News'),
         actions: [
           Obx(
             () => controller.favoriteArticles.isNotEmpty
@@ -31,12 +31,12 @@ class FavoritesPage extends StatelessWidget {
                 Icon(Icons.favorite_border, size: 64, color: Colors.grey),
                 SizedBox(height: 16),
                 Text(
-                  'Belum ada berita favorit',
+                  'No Favorite News yet',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
                 ),
                 SizedBox(height: 8),
                 Text(
-                  'Tambahkan berita ke favorit dengan menekan ikon hati',
+                  'Add a favorite news by tapping the heart icon on the news card.',
                   style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                   textAlign: TextAlign.center,
                 ),
