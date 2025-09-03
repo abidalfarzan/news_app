@@ -14,7 +14,7 @@ class DetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Detail Berita'),
+        title: Text('News Details'),
         actions: [
           Obx(
             () => IconButton(
@@ -120,7 +120,7 @@ class DetailPage extends StatelessWidget {
                           Icon(Icons.person, size: 16, color: Colors.grey[600]),
                           SizedBox(width: 4),
                           Text(
-                            'Oleh: ${article.author}',
+                            'Author: ${article.author}',
                             style: TextStyle(
                               fontSize: 14,
                               color: Colors.grey[600],
@@ -149,7 +149,7 @@ class DetailPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Konten:',
+                          'Content:',
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w600,
@@ -170,7 +170,7 @@ class DetailPage extends StatelessWidget {
                     child: ElevatedButton.icon(
                       onPressed: () => _launchURL(article.url),
                       icon: Icon(Icons.open_in_browser),
-                      label: Text('Baca Selengkapnya'),
+                      label: Text('Read More'),
                       style: ElevatedButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 16),
                       ),
@@ -193,14 +193,14 @@ class DetailPage extends StatelessWidget {
         'Feb',
         'Mar',
         'Apr',
-        'Mei',
+        'May',
         'Jun',
         'Jul',
-        'Agu',
+        'Aug',
         'Sep',
-        'Okt',
+        'Oct',
         'Nov',
-        'Des',
+        'Dec',
       ];
       return '${date.day} ${months[date.month - 1]} ${date.year}';
     } catch (e) {
@@ -216,7 +216,7 @@ class DetailPage extends StatelessWidget {
       } else {
         Get.snackbar(
           'Error',
-          'Tidak dapat membuka link',
+          'Could not launch $url',
           snackPosition: SnackPosition.BOTTOM,
         );
       }
@@ -226,8 +226,8 @@ class DetailPage extends StatelessWidget {
   void _shareArticle() {
     // In a real app, you would use share_plus package
     Get.snackbar(
-      'Berbagi',
-      'Fitur berbagi akan segera tersedia',
+      'Share',
+      'This feature will be added soon.',
       snackPosition: SnackPosition.BOTTOM,
     );
   }

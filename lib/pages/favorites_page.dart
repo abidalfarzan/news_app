@@ -62,23 +62,23 @@ class FavoritesPage extends StatelessWidget {
   void _showClearAllDialog() {
     Get.dialog(
       AlertDialog(
-        title: Text('Hapus Semua Favorit'),
+        title: Text('Delete All Favorites'),
         content: Text(
-          'Apakah Anda yakin ingin menghapus semua berita favorit?',
+          'Are you sure you want to delete all your favorite news?',
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: Text('Batal')),
+          TextButton(onPressed: () => Get.back(), child: Text('Cancel')),
           TextButton(
             onPressed: () {
               controller.favoriteArticles.clear();
               Get.back();
               Get.snackbar(
-                'Favorit',
-                'Semua favorit telah dihapus',
+                'News Favorites',
+                'All favorite news deleted.',
                 snackPosition: SnackPosition.BOTTOM,
               );
             },
-            child: Text('Hapus', style: TextStyle(color: Colors.red)),
+            child: Text('Delete', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),

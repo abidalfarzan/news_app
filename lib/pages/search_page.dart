@@ -14,7 +14,7 @@ class SearchPage extends StatelessWidget {
         title: TextField(
           controller: searchController,
           decoration: InputDecoration(
-            hintText: 'Cari berita...',
+            hintText: 'Search News...',
             border: InputBorder.none,
             hintStyle: TextStyle(color: Colors.white70),
           ),
@@ -51,7 +51,7 @@ class SearchPage extends StatelessWidget {
               children: [
                 CircularProgressIndicator(),
                 SizedBox(height: 16),
-                Text('Mencari berita...'),
+                Text('Searching...'),
               ],
             ),
           );
@@ -65,7 +65,7 @@ class SearchPage extends StatelessWidget {
                 Icon(Icons.search, size: 64, color: Colors.grey),
                 SizedBox(height: 16),
                 Text(
-                  'Masukkan kata kunci untuk mencari berita',
+                  'Enter keywords to search for news.',
                   style: TextStyle(fontSize: 16),
                   textAlign: TextAlign.center,
                 ),
@@ -89,7 +89,7 @@ class SearchPage extends StatelessWidget {
                 ElevatedButton(
                   onPressed: () =>
                       controller.searchNews(controller.searchQuery.value),
-                  child: Text('Coba Lagi'),
+                  child: Text('Try Again'),
                 ),
               ],
             ),
@@ -104,7 +104,7 @@ class SearchPage extends StatelessWidget {
                 Icon(Icons.search_off, size: 64, color: Colors.grey),
                 SizedBox(height: 16),
                 Text(
-                  'Tidak ada hasil untuk "${controller.searchQuery.value}"',
+                  'No results found for "${controller.searchQuery.value}"',
                   style: TextStyle(fontSize: 16),
                   textAlign: TextAlign.center,
                 ),
@@ -118,7 +118,7 @@ class SearchPage extends StatelessWidget {
             Padding(
               padding: EdgeInsets.all(16),
               child: Text(
-                'Hasil pencarian untuk "${controller.searchQuery.value}"',
+                'Results for "${controller.searchQuery.value}"',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
               ),
             ),
